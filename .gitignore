@@ -1,0 +1,9 @@
+# 文件版本：1.1
+# 最后更新：2026-08-25
+
+.DS_Store
+.env
+.env.*
+!.env.example
+dist/
+*.log
