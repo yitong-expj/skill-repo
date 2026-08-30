@@ -1,5 +1,5 @@
 <!--
-文档版本：4.1
+文档版本：4.2
 最后更新：2026-08-30
 -->
 
@@ -9,7 +9,7 @@
 
 ## 已发布 Skills
 
-- [protein-intake-calculator](skills/protein-intake-calculator/README.md)：为适用范围内的健康成年人计算每日蛋白质目标，并换算成三餐与常见食物份量。
+- [protein-intake-calculator](skills/protein-intake-calculator/README.md)：为适用范围内的健康成年人计算每日蛋白质目标，并换算成三餐与常见食物份量；支持常见公制和英制身高体重。
 
 ## 如何使用
 
