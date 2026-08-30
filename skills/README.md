@@ -1,29 +1,15 @@
 <!--
-文档版本：3.1
-最后更新：2026-08-28
+文档版本：4.1
+最后更新：2026-08-30
 -->
 
 # Skills
 
-当前目录尚未发布可安装的 Skill。
+## protein-intake-calculator
 
-以后每个一级子目录代表一个可独立理解和安装的 Skill，并必须包含 `SKILL.md`：
+为明确确认健康、年满 18 岁且未处于孕期或哺乳期的成年人计算每日蛋白质目标，并换算成三餐与常见食物份量。
 
-```text
-skills/<skill-name>/
-├── SKILL.md
-├── README.md            # 可选，补充安装与示例
-├── scripts/             # 可选
-├── references/          # 可选
-├── assets/              # 可选
-└── agents/openai.yaml   # 可选
-```
-
-列入目录前，至少应确认：
-
-- 目标、触发条件和不适用场景清楚。
-- 安装、使用示例、兼容范围和常见失败方式可执行。
-- 自带脚本、相对链接和声明的外部依赖已经验证。
-- 许可覆盖随包代码、文档、模板和资产。
-- 不含密钥、令牌、凭据、个人数据或无权分发的内容。
-- 具有独立产品边界的软件只作为依赖使用，并写清安装方法和兼容版本。
+- [使用说明](protein-intake-calculator/README.md)
+- [Skill 文件](protein-intake-calculator/SKILL.md)
+- [版本记录](protein-intake-calculator/CHANGELOG.md)
+- [MIT 许可证](protein-intake-calculator/LICENSE)
