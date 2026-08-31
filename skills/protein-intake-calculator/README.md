@@ -1,6 +1,6 @@
 <!--
-文档版本：1.4
-最后更新：2026-08-30
+文档版本：2.1
+最后更新：2026-08-31
 -->
 
 # protein-intake-calculator
@@ -15,7 +15,7 @@
 - 没有处于孕期或哺乳期；
 - 明确确认没有已知慢性病、长期用药、重大手术史或医生提出的特殊饮食要求。
 
-年龄或健康状况没有回答、不能确认或命中任一不适用条件时，Skill 会停止计算并建议寻求合适的专业帮助。它不提供疾病营养计算、诊断、处方或肾脏风险科普，也不能替代医生或临床营养师。
+年龄或健康状况没有回答、不能确认或命中任一不适用条件时，Skill 会停止计算并建议寻求合适的专业帮助。年龄缺失时不会套用成人年龄默认值。它不提供疾病营养计算、诊断、处方或肾脏风险科普，也不能替代医生或临床营养师。
 
 ## 支持的单位
 
@@ -29,10 +29,10 @@
 在 Codex 中调用 `skill-installer`，并提供以下 GitHub 目录：
 
 ```text
-https://github.com/yitong-expj/skill-repo/tree/protein-intake-calculator/1.2/skills/protein-intake-calculator
+https://github.com/yitong-expj/skill-repo/tree/protein-intake-calculator/1.3/skills/protein-intake-calculator
 ```
 
-也可以从 `protein-intake-calculator/1.2` Tag 克隆仓库，再把 `skills/protein-intake-calculator` 目录复制到 Codex 的 Skills 目录。安装后重新开始会话，使宿主重新发现 Skill。
+也可以从 `protein-intake-calculator/1.3` Tag 克隆仓库，再把 `skills/protein-intake-calculator` 目录复制到 Codex 的 Skills 目录。安装后重新开始会话，使宿主重新发现 Skill。
 
 ## 使用示例
 
@@ -48,7 +48,7 @@ https://github.com/yitong-expj/skill-repo/tree/protein-intake-calculator/1.2/ski
 我 32 岁，身高 5 ft 9 in，体重 154 lb，目标是保持；我没有慢性病，不长期吃药，没有做过重大手术，医生也没有特殊饮食要求。每天应该吃多少蛋白质？
 ```
 
-也可以在结果后补充运动情况，让 Skill 按同一套规则生成精修结果。若没有明确回答健康状况，或者说明了孕期、哺乳期、慢性病等不适用情况，Skill 应停止计算而不是给出克数。
+也可以在结果后补充运动情况，让 Skill 按同一套规则生成精修结果。若没有明确回答年龄或健康状况，或者说明了孕期、哺乳期、慢性病等不适用情况，Skill 应停止计算而不是给出克数。
 
 ## 数据与限制
 
