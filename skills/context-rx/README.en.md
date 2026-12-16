@@ -1,14 +1,28 @@
 <!--
-Version: 1.1
+Version: 1.3
 Updated: 2026-12-16
 Note: English README draft for the public release. Goes into the package root on export; not part of the private install package.
+1.3: 4 badges under the title (version, license, Python, supported agents).
+1.2: report screenshot and one-line install at the top; added "See it work" and "Check the install"; the problem section now uses a measured example.
 -->
 
 # context-rx
 
+[![version](https://img.shields.io/badge/version-36.6-blue)](CHANGELOG.md) [![license: MIT](https://img.shields.io/badge/license-MIT-green)](LICENSE) [![python 3.8+](https://img.shields.io/badge/python-3.8%2B-3776AB?logo=python&logoColor=white)](#requirements) [![works with Claude Code | Codex](https://img.shields.io/badge/works%20with-Claude%20Code%20%7C%20Codex-D97757)](#install)
+
 [中文](README.md)
 
 A checkup for the context of Claude Code and Codex: it finds what the AI re-reads for nothing in every session, and cuts it.
+
+![Top of a checkup report: score 52, Wasteful; points lost to too much at session start (−14) and sessions too long (−34)](assets/report-en.webp)
+
+<sub>A checkup report from one of the author's real projects. The project name and path are replaced.</sub>
+
+```bash
+npx skills add yitong-expj/skill-repo --skill context-rx -g -a claude-code -a codex
+```
+
+[Install](#install) · [See it work](#see-it-work) · [Measured results](#measured-results) · [Data and privacy](#data-and-privacy)
 
 Rx is the sign for a prescription. It works like a doctor: first a checkup, then a prescription. It changes nothing until you agree, and it backs up every file before it changes it.
 
@@ -17,6 +31,8 @@ Rx is the sign for a prescription. It works like a doctor: first a checkup, then
 Each time you start a session, the AI reads a large fixed load before you type anything: the system prompt, tool descriptions, rule files (AGENTS.md, CLAUDE.md), memory (MEMORY.md), and the lists of skills and MCP servers. Then it reads that load again with every message you send.
 
 Every part of that load you never use costs tokens on every message. And the more cluttered the rules are, the easier it is for the AI to miss the few rules that matter.
+
+An example: in one of the author's projects, every message first loaded 49,208 tokens. The checkup found about 17,000 of them were wasted: 4 built-in tools not used in 30 days, 10 skills used only in other projects, and a memory index that was too long. After the changes, the load dropped to 32,257 tokens (⬇️ 34%), and every message since reads that much less.
 
 ## What it does
 
@@ -35,6 +51,38 @@ A checkup looks for:
 - whether tool search is on, how many requests hit the cache, and whether sessions run too long.
 
 Every run writes an offline HTML report. At the top is a **score** (0–100): out of every 100 tokens, how many stay within the baseline. There are five tiers: 95 and up is Lean, 80 and up Fair, 65 and up Heavy, 50 and up Wasteful, below 50 Very wasteful. Below the score, each item shows the current value, the baseline and the gap, then the to-do list and the expected savings.
+
+## See it work
+
+In Claude Code, type:
+
+```text
+/context-rx give this project a checkup and cut what you can
+```
+
+It reads 30 days of logs, writes the offline report (the image at the top), then replies with the result and the to-do list. This is the real reply for the project at the top, with 5 of its 14 to-dos:
+
+> **📌 Existing project · score 52 🟠 Wasteful · 2 severe problems · 1 moderate problem · 14 to-dos · session start 46,848 → 36,898 tokens (🟢 ⬇️ 21%)**
+>
+> | # | What | Saves | Type |
+> |---|---|---|---|
+> | 1 | Global: turn off the blender and Mureka MCP servers | 1,500 per session | Agent does it (your call) |
+> | 4 | Slim down MEMORY.md | 6,100 per session | Agent does it |
+> | 5 | Turn off ReportFindings and ListAgents | 1,250 per session | Agent does it |
+> | 6 | Turn off 5 skills in this project, including gen-video and dataviz | 1,100 per session | Agent does it |
+> | 12 | Use one session per task; run /clear before switching tasks | — | You do it |
+>
+> 1. Reply **apply** plus numbers, for example "apply 1": I change only those items. I back up first and give you a new report to compare afterwards.
+> 2. Reply **apply all**: I change 1, 4, 5, 6, 11, 13, 2, 3, 7, 8, 9, 10.
+
+The ⬇️ 21% in the reply counts only what file changes save. The "44% less" in the report also counts to-do 12, which saves by changing how you work.
+
+At this point it has changed no files. Next:
+
+1. You reply "apply 1 4" (only these items), "apply all", or "details 4" (show exactly which lines item 4 changes).
+2. It backs up, makes the changes, and gives you the undo commands.
+3. You start a new session, say anything, then come back and say "done". It measures the new numbers and writes an after-report.
+4. After 7 days, say "token checkup recheck" to see whether the savings held.
 
 ## Measured results
 
@@ -85,6 +133,16 @@ cp -R skill-repo/skills/context-rx ~/.claude/skills/context-rx
 
 Then start a new session.
 
+### Check the install
+
+1. Run this command in a terminal. It prints one version line for each agent you installed it for, for example `version: "36.6"`:
+
+   ```bash
+   grep -H 'version:' ~/.claude/skills/context-rx/SKILL.md ~/.agents/skills/context-rx/SKILL.md
+   ```
+
+2. In Claude Code, start a new session and type `/`. If `context-rx` is in the list, Claude Code has found it.
+
 ## Usage
 
 You must call it by name. The AI does not start it by itself.
@@ -92,13 +150,7 @@ You must call it by name. The AI does not start it by itself.
 - Claude Code: `/context-rx give this project a checkup and cut what you can`
 - Codex: `$context-rx this project has no AGENTS.md yet, set one up`
 
-How a checkup goes:
-
-1. It reads 30 days of logs and gives you a report and a plan. It changes no files at this step.
-2. You reply "apply 1 3" (only these items), "apply all", or "details 2" (show exactly which lines item 2 changes).
-3. It backs up, makes the changes, and gives you the undo commands.
-4. You start a new session, say anything, then come back and say "done". It measures the new numbers and writes an after-report.
-5. After 7 days, say "token checkup recheck" to see whether the savings held.
+For what happens after the checkup (apply, undo, recheck), see [See it work](#see-it-work).
 
 ## Language
 

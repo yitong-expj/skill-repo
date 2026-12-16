@@ -1,12 +1,25 @@
 <!--
-文档版本：1.4
+文档版本：1.6
 最后更新：2026-12-16
 说明：公开版变更记录草稿。只写公开版本；私有开发史不对外。
 -->
 
 # Changelog
 
-## 36.5 - TBD
+## 36.6 - 2026-12-16
+
+README only. The skill works the same as 36.5.
+
+- The top of the README now shows a report screenshot and a one-line install.
+- Added "See it work" (a real reply) and "Check the install".
+- The problem section now uses a measured example.
+- Fixed the date of 36.5 below.
+
+---
+
+只改说明文档，Skill 行为和 36.5 相同：README 开头加报告截图和一行安装命令；加“看它怎么工作”（真实回复）和“验证安装”；问题一节改用实测例子；补上 36.5 的发布日期。
+
+## 36.5 - 2026-12-16
 
 First public release. Version numbers continue from private development.
 

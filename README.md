@@ -1,9 +1,11 @@
 <!--
-文档版本：6.1
+文档版本：6.2
 最后更新：2026-12-16
 -->
 
 # skill-repo
+
+[English](#english)
 
 `skill-repo` 是 yitong 发布的开源 Skill 集合。每个 Skill 都放在独立目录中，并附带自己的使用说明、版本记录和许可证。
 
@@ -22,3 +24,12 @@
 ## 许可证
 
 本仓库不使用覆盖所有目录的统一许可证。每个 Skill 的许可范围以其目录中的 `LICENSE` 为准。
+
+## English
+
+`skill-repo` is a collection of open-source skills published by yitong. Each skill has its own folder with a README, a changelog and a license.
+
+- [context-rx](skills/context-rx/README.en.md): a context checkup for Claude Code and Codex. It finds the tokens that every session wastes, writes an offline report and a plan, and changes files only after you agree. Replies in English or Chinese.
+- [protein-intake-calculator](skills/protein-intake-calculator/README.md): works out a daily protein target for healthy adults and turns it into meals and common food portions. Chinese only.
+
+There is no single license for the whole repository. Each skill is licensed by the `LICENSE` file in its folder.
