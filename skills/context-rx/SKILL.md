@@ -3,7 +3,7 @@ name: context-rx
 description: "仅在用户显式调用时使用：给 Agent 做上下文体检、开瘦身方案（Context Rx，Rx 是处方），按情况选一段现成的提示词。初始化时先配好 Agent（Claude Code、Codex、AGY）的全局守则，再给项目写 AGENTS.md；或给用了一段时间的项目做指令体检和省 token（读不读得到、重复、超限、按目录分层、没用的或放错级别的 MCP 和技能、没用的内置工具、工具搜索、缓存命中和击穿）；也可以只看用量数据，可指定时间段。每次都出离线 HTML 报告；先给方案，经同意再改，有备份可撤销。"
 disable-model-invocation: true
 metadata:
-  version: "36.7"
+  version: "36.8"
   updated: "2026-12-16"
 ---
 

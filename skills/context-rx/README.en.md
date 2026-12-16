@@ -1,7 +1,8 @@
 <!--
-Version: 1.4
+Version: 1.5
 Updated: 2026-12-16
 Note: English README draft for the public release. Goes into the package root on export; not part of the private install package.
+1.5: version number changed to 36.8; added the skills.sh install badge.
 1.4: version number changed to 36.7.
 1.3: 4 badges under the title (version, license, Python, supported agents).
 1.2: report screenshot and one-line install at the top; added "See it work" and "Check the install"; the problem section now uses a measured example.
@@ -9,7 +10,7 @@ Note: English README draft for the public release. Goes into the package root on
 
 # context-rx
 
-[![version](https://img.shields.io/badge/version-36.7-blue)](CHANGELOG.md) [![license: MIT](https://img.shields.io/badge/license-MIT-green)](LICENSE) [![python 3.8+](https://img.shields.io/badge/python-3.8%2B-3776AB?logo=python&logoColor=white)](#requirements) [![works with Claude Code | Codex](https://img.shields.io/badge/works%20with-Claude%20Code%20%7C%20Codex-D97757)](#install)
+[![version](https://img.shields.io/badge/version-36.8-blue)](CHANGELOG.md) [![license: MIT](https://img.shields.io/badge/license-MIT-green)](LICENSE) [![python 3.8+](https://img.shields.io/badge/python-3.8%2B-3776AB?logo=python&logoColor=white)](#requirements) [![works with Claude Code | Codex](https://img.shields.io/badge/works%20with-Claude%20Code%20%7C%20Codex-D97757)](#install) [![skills.sh](https://skills.sh/b/yitong-expj/skill-repo)](https://skills.sh/yitong-expj/skill-repo/context-rx)
 
 [中文](README.md)
 
@@ -136,7 +137,7 @@ Then start a new session.
 
 ### Check the install
 
-1. Run this command in a terminal. It prints one version line for each agent you installed it for, for example `version: "36.7"`:
+1. Run this command in a terminal. It prints one version line for each agent you installed it for, for example `version: "36.8"`:
 
    ```bash
    grep -H 'version:' ~/.claude/skills/context-rx/SKILL.md ~/.agents/skills/context-rx/SKILL.md

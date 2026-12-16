@@ -1,10 +1,23 @@
 <!--
-文档版本：1.7
+文档版本：1.8
 最后更新：2026-12-16
 说明：公开版变更记录草稿。只写公开版本；私有开发史不对外。
 -->
 
 # Changelog
+
+## 36.8 - 2026-12-16
+
+Report layout fixes. The checkup itself works the same as 36.7.
+
+- Recheck cards: the "N% lower than before" stamp now sits under the "Now" bar. Before, it could cover the bar above it, or the number in the "Now" bar (English text, narrow cards).
+- Recheck cards: the "Before" bar shows only the number; the details move to a tooltip. Before, long text ran past the bar and was hard to read in light mode.
+- The project path no longer makes the English report scroll sideways at 601–690 px.
+- README: added the skills.sh install badge.
+
+---
+
+报告排版修正，体检本身和 36.7 相同：复查卡片的“比改前少 N%”章挪到“现在”那条下面，不再压住上一行或“现在”条里的数字；“改前”那条只放数字，说明放到悬停提示里，免得长字跑出灰条、浅色模式下看不清；英文报告在 601–690 像素宽时项目路径不再撑出横向滚动；README 加 skills.sh 安装数徽章。
 
 ## 36.7 - 2026-12-16
 

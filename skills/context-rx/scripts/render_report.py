@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-# 版本：7.5 ｜ 更新时间：2026-12-16
+# 版本：7.6 ｜ 更新时间：2026-12-16
 """体检报告：算等级、和业界比、改完预计，出一份离线 HTML（和同名 JSON），终端只打几行摘要。
 只读日志，只写报告文件。只数 token 和次数，不折算钱。
 
@@ -782,13 +782,16 @@ def bars_of(r):
             old = ''
             if b is not None:   # 复查版：先画改前那条（灰），再画现在、基准值
                 ow = min(b / top * 100, 100)
+                bt = r.get('before_text') or ''
+                bs = re.split(r'\s*[（(]', bt)[0]   # 条里只放数字，括号里的说明放悬停提示，免得字跑出灰条看不清
+                ob = (' style="left:calc({:.1f}% + 8px);color:var(--text-2)"'.format(ow) if ow < 15 else '') + (f' title="{E(bt)}"' if bs != bt else '')
                 old = (f'<div class="r old"><span>{L("改前", "Before")}</span><div class="bar"><i style="width:{ow:.1f}%"></i>'
-                       f'<b class="num">{E(r.get("before_text") or "")}</b></div></div>')
-            bars = old + (f'<div class="r now{" over" if vb and gap else ""}"><span>{E(r["now"])}</span><div class="bar"><i style="width:{nw:.1f}%"></i><b class="num"{nb}>{E(r["text"])}</b>{stamp}</div></div>'
+                       f'<b class="num"{ob}>{E(bs)}</b></div></div>')
+            bars = old + (f'<div class="r now{" over" if vb and gap else ""}{" st" if stamp else ""}"><span>{E(r["now"])}</span><div class="bar"><i style="width:{nw:.1f}%"></i><b class="num"{nb}>{E(r["text"])}</b>{stamp}</div></div>'
                     f'<div class="r ref"><span>{E(r["refname"])}</span><div class="bar" style="--w:{rw:.1f}%">'
                     + (f'<i style="width:{rw:.1f}%"></i>' if rw else '') + f'<b class="num"{rb}>{E(r["reftxt"])}</b></div></div>')
         else:
-            bars = f'<div class="r now"><span>{E(r["now"])}</span><div class="bar"><i style="width:50%"></i><b class="num">{E(r["text"])}</b>{stamp}</div></div>'
+            bars = f'<div class="r now{" st" if stamp else ""}"><span>{E(r["now"])}</span><div class="bar"><i style="width:50%"></i><b class="num">{E(r["text"])}</b>{stamp}</div></div>'
     return bars
 
 def card(r, desc=None, fix='', pn=None):
@@ -896,7 +899,7 @@ def intro(d, kind, conclusion=''):
     agent = 'Claude Code' if d['agent'] == 'claude' else 'Codex'
     n = subagents(d)
     path = f'<code>{E(d["root"])}</code>' if d.get('root') else ''
-    where = f'<span class="where"><span class="wl">{L("项目位置：", "Project folder: ")}</span>{path}</span>' if path else ''
+    where = f'<span class="where"><span class="wl">{L("项目位置：", "Project folder: ")}</span><wbr>{path}</span>' if path else ''
     logs = (L(f'这段时间里，这个项目的全部 {agent} 会话日志' + ('（含子代理）' if n else '') + '。',
               f'All {agent} session logs of this project in this period' + (' (subagents included)' if n else '') + '. ')) if me.get('sessions') else ''
     case = 'stale' if d.get('stale') else d['case']
@@ -1918,8 +1921,9 @@ section{margin-top:44px;scroll-margin-top:16px}
 .p2 .vs .now i{background:var(--warn)} .p1 .vs .now i{background:var(--none)} .p0 .vs .now i{background:var(--ok)}
 .vs .ref i{background:var(--ok)}
 .vs .ref b{left:calc(var(--w) + 8px);color:var(--ok-ink)}
-.vs .stamp{position:absolute;right:-4px;top:50%;transform:translateY(-58%) rotate(-7deg);font-style:normal;font-size:14px;font-weight:900;letter-spacing:.02em;white-space:nowrap;
-color:var(--bad);background:var(--card);border:2px solid var(--bad);border-radius:7px;padding:1px 9px;box-shadow:0 0 0 2px var(--card),0 0 0 3px var(--bad);opacity:.95;pointer-events:none}
+.vs .r.st{margin-bottom:36px}   /* 章放在“现在”那条下面、靠右：放条右端时，英文或窄卡片会压住数字和上一行 */
+.vs .stamp{position:absolute;right:0;top:calc(100% + 9px);font-style:normal;font-size:13px;font-weight:900;letter-spacing:.02em;white-space:nowrap;
+color:var(--bad);background:var(--card);border:2px solid var(--bad);border-radius:7px;padding:0 8px;box-shadow:0 0 0 2px var(--card),0 0 0 3px var(--bad);opacity:.95;pointer-events:none}
 .vs .stamp.up{color:var(--ok-ink);border-color:var(--ok);box-shadow:0 0 0 2px var(--card),0 0 0 3px var(--ok)}
 .vs .old i{background:var(--none)} .vs .old b{left:10px;color:var(--card)}
 .p0 .vs .now.over i{background:var(--warn)} .pm .vs .now i{background:var(--warn)}
