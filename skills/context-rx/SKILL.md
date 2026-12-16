@@ -1,13 +1,13 @@
 ---
 name: context-rx
-description: "仅在用户显式调用时使用：给 Agent 的上下文开瘦身处方（Context Rx，Rx 是处方），按情况选一段现成的提示词。初始化时先配好 Agent（Claude Code、Codex、AGY）的全局守则，再给项目写 AGENTS.md；或给用了一段时间的项目做指令体检和省 token（读不读得到、重复、超限、按目录分层、没用的或放错级别的 MCP 和技能、没用的内置工具、工具搜索、缓存命中和击穿）；也可以只看用量数据，可指定时间段。每次都出离线 HTML 报告；先给方案，经同意再改，有备份可撤销。"
+description: "仅在用户显式调用时使用：给 Agent 做上下文体检、开瘦身方案（Context Rx，Rx 是处方），按情况选一段现成的提示词。初始化时先配好 Agent（Claude Code、Codex、AGY）的全局守则，再给项目写 AGENTS.md；或给用了一段时间的项目做指令体检和省 token（读不读得到、重复、超限、按目录分层、没用的或放错级别的 MCP 和技能、没用的内置工具、工具搜索、缓存命中和击穿）；也可以只看用量数据，可指定时间段。每次都出离线 HTML 报告；先给方案，经同意再改，有备份可撤销。"
 disable-model-invocation: true
 metadata:
-  version: "36.6"
+  version: "36.7"
   updated: "2026-12-16"
 ---
 
-# Context Rx（上下文处方）
+# Context Rx（上下文体检）
 
 **Language:** decide it before the first line of your reply, including the opener. If the user's own instructions name a reply language (said in this chat, a global or project rule, or the Claude Code `language` setting), use it. Otherwise use the language of the user's message, even a short English command such as "token checkup recheck". This Skill is written in Chinese; that says nothing about the user's language. Run the scripts with the matching `--lang en` or `--lang zh`. Details: "语言" below.
 

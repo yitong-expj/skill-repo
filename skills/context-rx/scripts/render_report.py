@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-# 版本：7.4 ｜ 更新时间：2026-12-16
+# 版本：7.5 ｜ 更新时间：2026-12-16
 """体检报告：算等级、和业界比、改完预计，出一份离线 HTML（和同名 JSON），终端只打几行摘要。
 只读日志，只写报告文件。只数 token 和次数，不折算钱。
 
@@ -1762,7 +1762,7 @@ def page(d, mode):
     title = (L('Token 体检', 'Token Checkup') if mode != 'data' else L('用量数据', 'Usage data')) + f' · {d["project"]}'
     return (f'<!doctype html><html lang="{L("zh-CN", "en")}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">'
             f'<title>{E(title)}</title><link rel="icon" href="{FAVICON}"><style>{CSS}</style></head><body>{ICONS}<div class="wrap">{body}'
-            f'<footer><span>{L("Token 体检 · Context Rx 上下文处方", "Token Checkup · Context Rx")} {VERSION} · {L("离线", "offline")}</span>'
+            f'<footer><span>{L("Token 体检 · Context Rx（上下文体检）", "Token Checkup · Context Rx")} {VERSION} · {L("离线", "offline")}</span>'
             f'<span>{E(d["generated"])}</span></footer></div></body></html>')
 
 FAVICON = 'data:image/svg+xml,' + quote(LOGO_SVG.replace('<svg ', '<svg xmlns="http://www.w3.org/2000/svg" ', 1))

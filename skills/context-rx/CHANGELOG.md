@@ -1,10 +1,20 @@
 <!--
-文档版本：1.6
+文档版本：1.7
 最后更新：2026-12-16
 说明：公开版变更记录草稿。只写公开版本；私有开发史不对外。
 -->
 
 # Changelog
+
+## 36.7 - 2026-12-16
+
+New Chinese name: 上下文体检 (context checkup). The English name stays context-rx. The skill works the same as 36.6.
+
+- The Chinese README title, the skill title and the Chinese report footer use the new name.
+
+---
+
+中文名改为“上下文体检”，英文名仍是 context-rx，Skill 行为和 36.6 相同：中文介绍页标题、Skill 标题、中文报告页脚换成新名字。
 
 ## 36.6 - 2026-12-16
 

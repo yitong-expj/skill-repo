@@ -1,5 +1,5 @@
 <!--
-文档版本：6.2
+文档版本：6.3
 最后更新：2026-12-16
 -->
 
@@ -16,7 +16,7 @@
 
 ## context-rx
 
-给 Claude Code、Codex 的上下文开瘦身处方：初始化新项目的 AGENTS.md，或给用了一段时间的项目做体检，找出每次开会话白花的 token（重复和放错级别的规则、没用的 MCP 和技能、缓存击穿、会话过长等）。每次出离线 HTML 报告和体检分；先给方案，经你同意才改，改前备份、可撤销。脚本要 Python 3.8 或更高版本。
+上下文体检：给 Claude Code、Codex 初始化新项目的 AGENTS.md，或给用了一段时间的项目做体检，找出每次开会话白花的 token（重复和放错级别的规则、没用的 MCP 和技能、缓存击穿、会话过长等）。每次出离线 HTML 报告和体检分；先给方案，经你同意才改，改前备份、可撤销。脚本要 Python 3.8 或更高版本。
 
 A context checkup for Claude Code and Codex. It sets up AGENTS.md for a new project, or checks a project you have used for a while and finds the tokens that every session wastes (duplicate rules, rules at the wrong level, unused MCP servers and skills, cache misses, sessions that run too long). Every run writes an offline HTML report with a score. It shows a plan first and changes files only after you agree; it backs up first, and every change can be undone. The scripts need Python 3.8 or later.
 

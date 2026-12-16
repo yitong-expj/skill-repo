@@ -1,14 +1,15 @@
 <!--
-文档版本：1.4
+文档版本：1.5
 最后更新：2026-12-16
 说明：公开版 README 草稿。导出公开成品时放进包根目录，私有仓不装进安装包。
+1.5：中文名改为“上下文体检”；版本号改为 36.7。
 1.4：标题下加 4 个徽章（版本、许可证、Python、支持的 Agent）。
 1.3：首屏加报告截图和一行安装命令；加“看它怎么工作”“验证安装”；问题一节改用实测例子。
 -->
 
-# context-rx（上下文处方）
+# context-rx（上下文体检）
 
-[![version](https://img.shields.io/badge/version-36.6-blue)](CHANGELOG.md) [![license: MIT](https://img.shields.io/badge/license-MIT-green)](LICENSE) [![python 3.8+](https://img.shields.io/badge/python-3.8%2B-3776AB?logo=python&logoColor=white)](#要先装什么) [![works with Claude Code | Codex](https://img.shields.io/badge/works%20with-Claude%20Code%20%7C%20Codex-D97757)](#安装)
+[![version](https://img.shields.io/badge/version-36.7-blue)](CHANGELOG.md) [![license: MIT](https://img.shields.io/badge/license-MIT-green)](LICENSE) [![python 3.8+](https://img.shields.io/badge/python-3.8%2B-3776AB?logo=python&logoColor=white)](#要先装什么) [![works with Claude Code | Codex](https://img.shields.io/badge/works%20with-Claude%20Code%20%7C%20Codex-D97757)](#安装)
 
 [English](README.en.md)
 
@@ -135,7 +136,7 @@ cp -R skill-repo/skills/context-rx ~/.claude/skills/context-rx
 
 ### 验证安装
 
-1. 在终端运行下面这条命令。装到哪个 Agent，就会打出那一行版本号，例如 `version: "36.6"`：
+1. 在终端运行下面这条命令。装到哪个 Agent，就会打出那一行版本号，例如 `version: "36.7"`：
 
    ```bash
    grep -H 'version:' ~/.claude/skills/context-rx/SKILL.md ~/.agents/skills/context-rx/SKILL.md
