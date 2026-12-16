@@ -1,6 +1,6 @@
 <!--
-文档版本：5.1
-最后更新：2026-08-31
+文档版本：6.1
+最后更新：2026-12-16
 -->
 
 # Skills
@@ -13,3 +13,13 @@
 - [Skill 文件](protein-intake-calculator/SKILL.md)
 - [版本记录](protein-intake-calculator/CHANGELOG.md)
 - [MIT 许可证](protein-intake-calculator/LICENSE)
+
+## context-rx
+
+给 Claude Code、Codex 的上下文开瘦身处方：初始化新项目的 AGENTS.md，或给用了一段时间的项目做体检，找出每次开会话白花的 token（重复和放错级别的规则、没用的 MCP 和技能、缓存击穿、会话过长等）。每次出离线 HTML 报告和体检分；先给方案，经你同意才改，改前备份、可撤销。脚本要 Python 3.8 或更高版本。
+
+- [使用说明](context-rx/README.md)
+- [English README](context-rx/README.en.md)
+- [Skill 文件](context-rx/SKILL.md)
+- [版本记录](context-rx/CHANGELOG.md)
+- [MIT 许可证](context-rx/LICENSE)

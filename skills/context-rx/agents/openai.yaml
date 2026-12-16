@@ -1,0 +1,8 @@
+# 版本：12.1
+# 更新时间：2026-12-15
+interface:
+  display_name: "Context Rx"
+  short_description: "Prompts to set up agents and AGENTS.md or cut resident tokens"
+  default_prompt: "Use $context-rx to pick the right prompt: set up an agent's global rules, then initialize AGENTS.md for a new project; check an existing project's instruction files, MEMORY.md, unused MCP servers and tool search from session logs; or only show usage data for a time range. Always write an offline HTML report, propose changes with token counts (no prices), and apply them only after consent with backups."
+policy:
+  allow_implicit_invocation: false

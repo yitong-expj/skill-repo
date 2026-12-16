@@ -1,6 +1,6 @@
 <!--
-文档版本：5.1
-最后更新：2026-08-31
+文档版本：6.1
+最后更新：2026-12-16
 -->
 
 # skill-repo
@@ -10,6 +10,7 @@
 ## 已发布 Skills
 
 - [protein-intake-calculator](skills/protein-intake-calculator/README.md)：为适用范围内的健康成年人计算每日蛋白质目标，并换算成三餐与常见食物份量；支持常见公制和英制身高体重。
+- [context-rx](skills/context-rx/README.md)（[English](skills/context-rx/README.en.md)）：给 Claude Code、Codex 做上下文体检，找出每次开会话白花的 token，出离线报告和瘦身方案，经你同意才改；支持中文、英文。
 
 ## 如何使用
 
