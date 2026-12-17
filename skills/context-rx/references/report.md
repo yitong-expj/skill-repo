@@ -1,6 +1,7 @@
 <!--
-版本：9.2
+版本：9.3
 更新时间：2026-12-16
+9.3：`--agent` 不再写死 claude；不跑脚本的 Agent 扩到 agents.md 第 1 节那五个。
 9.2：加“英文”一节（英文用户的标题、段名、指令词）；命令都加 --lang；“写法”的两条和“明细”归回原处（9.1 误放进了“体检分”）。
 9.1：加体检分（0–100，五档）：脚本算、写进报告和终端结论；用户问起时照下面“体检分”一段解释。
 8.1：样例里的项目名换成通用的 my-app。
@@ -30,21 +31,21 @@
 ## 步骤
 
 1. 按下面第 2 节写好待做清单（JSON）。查完没有要改的，也写一份，`items` 留空。
-2. 在项目目录运行（Codex 把 `claude` 换成 `codex`）：
+2. 在项目目录运行（`--agent` 照 agents.md 第 1 节写：Claude Code 写 `claude`，Codex 写 `codex`；下面几条命令同样）：
 
    ```bash
-   python3 <本 Skill 目录>/scripts/render_report.py --agent claude . --lang <zh|en> --open --plan - <<'EOF'
+   python3 <本 Skill 目录>/scripts/render_report.py --agent <claude|codex> . --lang <zh|en> --open --plan - <<'EOF'
    <待做清单 JSON>
    EOF
    ```
 
    脚本出一份离线 HTML 报告，存在 `~/.local/state/context-rx/reports/`。报告有两页：“体检结论”和“数据分析”（按天、按小时、模型、子代理、token 种类）。`items` 有项时，体检结论是问题版；`items` 为空时是没问题版。脚本打印几行摘要：情况、各项数字和基准值、报告路径，然后是要照抄的几段：“终端结论”两行、“终端待做”表、“终端下一步”几行。在 Codex 里写这个目录被拒时，按 SKILL.md 共用约束第 2 条申请提权。用户说“不改文件”“只出方案”时也照样跑：报告不在项目里，不改任何已有文件。用户点明不要报告时才不跑。
-3. 照第 3 节回复终端，然后等用户回复。AGY 没有日志可量，不跑脚本，终端回复照样子写，结论写“量不了，只查了规则”，不写报告路径。
+3. 照第 3 节回复终端，然后等用户回复。不跑脚本的 Agent（agents.md 第 1 节）：终端照样子写三段；结论写“量不了，只查了规则”，量了常驻开销的写上那个数；不写报告路径；待做表照第 2 节的清单自己写，四列不变，省多少写“—”。
 
 只看数据（用户说“只看数据分析”“看看用量”，可带时间段）：不查问题，不写清单，运行
 
 ```bash
-python3 <本 Skill 目录>/scripts/render_report.py --agent claude . --lang <zh|en> --open --data-only [--from 2026-11-20] [--to 2026-12-06]
+python3 <本 Skill 目录>/scripts/render_report.py --agent <claude|codex> . --lang <zh|en> --open --data-only [--from 2026-11-20] [--to 2026-12-06]
 ```
 
 只写日期时按本机时间的整天算，`--to` 那天算在内；只给 `--from` 时到现在；都不给时是最近 30 天。终端只照抄“终端结论”两行。
@@ -52,7 +53,7 @@ python3 <本 Skill 目录>/scripts/render_report.py --agent claude . --lang <zh|
 复查（用户说“token 体检复查”“复查”）：改后报告里有“待复查”的项时用。在 `~/.local/state/context-rx/reports/` 找本项目最新一份带 `_due` 的 JSON，取它的 `before_path` 和 `before_generated` 的日期，运行
 
 ```bash
-python3 <本 Skill 目录>/scripts/render_report.py --agent claude . --lang <zh|en> --open --before <before_path> --from <before_generated 的日期>
+python3 <本 Skill 目录>/scripts/render_report.py --agent <claude|codex> . --lang <zh|en> --open --before <before_path> --from <before_generated 的日期>
 ```
 
 `--from` 让报告只看改完之后的会话，会话长度、压缩、缓存、子代理照常打分。终端照抄“终端结论”两行；有“终端待做”表时，照下面“终端回复”写。找不到这样的 JSON 时，按定期体检做。
@@ -129,7 +130,7 @@ python3 <本 Skill 目录>/scripts/render_report.py --agent claude . --lang <zh|
 | `### 🛠️ 待做` | `### 🛠️ To-do` |
 | `### 👉 下一步` | `### 👉 Next step` |
 | 这次不用改。30 天后再体检。 | Nothing to change. Run the checkup again in 30 days. |
-| 量不了，只查了规则（AGY） | Cannot measure; only the rules were checked. |
+| 量不了，只查了规则（不跑脚本的 Agent） | Cannot measure; only the rules were checked. |
 
 用户的回复按意思认，不论哪种语言。英文的说法：
 

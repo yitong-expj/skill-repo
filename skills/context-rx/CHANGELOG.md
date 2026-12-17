@@ -1,10 +1,24 @@
 <!--
-文档版本：1.8
+文档版本：1.9
 最后更新：2026-12-16
 说明：公开版变更记录草稿。只写公开版本；私有开发史不对外。
 -->
 
 # Changelog
+
+## 36.9 - 2026-12-16
+
+Five more agents can run the rules part of the checkup. Claude Code and Codex work the same as 36.8.
+
+- New agents: AGY (Antigravity), Cursor, Grok Build, Kimi Code and Qoder. They check rule files, skills and MCP; they do not measure 30-day usage or write the report. AGY and Cursor can measure how much a new session reads first.
+- One table (`references/agents.md`) now lists, for each agent, which rule files it reads, where its skills and MCP config live, and its one-shot command.
+- Cursor: rule files in `.cursor/rules/` must end in `.mdc`; a `.md` file there is not read, and the checkup now says so.
+- The script commands no longer show `--agent claude` as the only choice.
+- Tested once each in Claude Code, Codex, AGY and Cursor. Grok Build, Kimi Code and Qoder are not tested yet.
+
+---
+
+多支持 5 个 Agent 的规则体检，Claude Code、Codex 的用法和 36.8 相同：新增 AGY、Cursor、Grok Build、Kimi Code、Qoder，只查规则文件、技能和 MCP，不量 30 天用量、不出报告（AGY、Cursor 能量出每次开会话先读多少）；各 Agent 读哪些规则文件、技能和 MCP 配置在哪、单次命令怎么写，集中在一张表（`references/agents.md`）；Cursor 的 `.cursor/rules/` 里只认 `.mdc`，写成 `.md` 的读不到，体检会指出来；脚本命令不再只写 `--agent claude`。Claude Code、Codex、AGY、Cursor 各实测一次；Grok Build、Kimi Code、Qoder 还没实测。
 
 ## 36.8 - 2026-12-16
 

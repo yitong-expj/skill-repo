@@ -1,7 +1,8 @@
 <!--
-Version: 1.5
+Version: 1.6
 Updated: 2026-12-16
 Note: English README draft for the public release. Goes into the package root on export; not part of the private install package.
+1.6: version number changed to 36.9; added the 5 rules-only agents (badge, requirements, install, usage).
 1.5: version number changed to 36.8; added the skills.sh install badge.
 1.4: version number changed to 36.7.
 1.3: 4 badges under the title (version, license, Python, supported agents).
@@ -10,7 +11,7 @@ Note: English README draft for the public release. Goes into the package root on
 
 # context-rx
 
-[![version](https://img.shields.io/badge/version-36.8-blue)](CHANGELOG.md) [![license: MIT](https://img.shields.io/badge/license-MIT-green)](LICENSE) [![python 3.8+](https://img.shields.io/badge/python-3.8%2B-3776AB?logo=python&logoColor=white)](#requirements) [![works with Claude Code | Codex](https://img.shields.io/badge/works%20with-Claude%20Code%20%7C%20Codex-D97757)](#install) [![skills.sh](https://skills.sh/b/yitong-expj/skill-repo)](https://skills.sh/yitong-expj/skill-repo/context-rx)
+[![version](https://img.shields.io/badge/version-36.9-blue)](CHANGELOG.md) [![license: MIT](https://img.shields.io/badge/license-MIT-green)](LICENSE) [![python 3.8+](https://img.shields.io/badge/python-3.8%2B-3776AB?logo=python&logoColor=white)](#requirements) [![works with Claude Code | Codex](https://img.shields.io/badge/works%20with-Claude%20Code%20%7C%20Codex-D97757)](#install) [![rules check: AGY | Cursor | Grok | Kimi | Qoder](https://img.shields.io/badge/rules%20check-AGY%20%7C%20Cursor%20%7C%20Grok%20%7C%20Kimi%20%7C%20Qoder-8A8A8A)](#requirements) [![skills.sh](https://skills.sh/b/yitong-expj/skill-repo)](https://skills.sh/yitong-expj/skill-repo/context-rx)
 
 [中文](README.md)
 
@@ -104,7 +105,8 @@ Please note:
 
 ## Requirements
 
-- Claude Code or Codex. Antigravity (AGY) also works, but its logs cannot be read, so it checks rules only and gives no numbers.
+- Claude Code or Codex: measures tokens and writes the report.
+- AGY (Antigravity), Cursor, Grok Build, Kimi Code and Qoder also work, but only check rule files, skills and MCP. They give no 30-day usage and no report. AGY and Cursor can measure how much a new session reads first. The author has not tested Grok Build, Kimi Code or Qoder yet.
 - Python 3.8 or later. Both scripts use only the standard library; nothing else to install. Tested on 3.8, 3.9 and 3.14.
 - OS: tested on macOS only. Linux and Windows are not tested. `--open` (open the report automatically) works on macOS only; on other systems, open the report file yourself.
 
@@ -133,11 +135,13 @@ mkdir -p ~/.claude/skills
 cp -R skill-repo/skills/context-rx ~/.claude/skills/context-rx
 ```
 
+AGY, Cursor, Grok Build and Kimi Code also read the Codex copy (`~/.agents/skills/`). Qoder needs its own copy: add `-a qoder` to the command, or put it in `~/.qoder/skills/context-rx/` by hand.
+
 Then start a new session.
 
 ### Check the install
 
-1. Run this command in a terminal. It prints one version line for each agent you installed it for, for example `version: "36.8"`:
+1. Run this command in a terminal. It prints one version line for each agent you installed it for, for example `version: "36.9"`:
 
    ```bash
    grep -H 'version:' ~/.claude/skills/context-rx/SKILL.md ~/.agents/skills/context-rx/SKILL.md
@@ -151,6 +155,7 @@ You must call it by name. The AI does not start it by itself.
 
 - Claude Code: `/context-rx give this project a checkup and cut what you can`
 - Codex: `$context-rx this project has no AGENTS.md yet, set one up`
+- Cursor: `/context-rx check my rules`
 
 For what happens after the checkup (apply, undo, recheck), see [See it work](#see-it-work).
 

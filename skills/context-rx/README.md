@@ -1,7 +1,8 @@
 <!--
-文档版本：1.6
+文档版本：1.7
 最后更新：2026-12-16
 说明：公开版 README 草稿。导出公开成品时放进包根目录，私有仓不装进安装包。
+1.7：版本号改为 36.9；加“只查规则”的 5 个 Agent（徽章、要先装什么、安装、用法）。
 1.6：版本号改为 36.8；徽章加 skills.sh 安装数。
 1.5：中文名改为“上下文体检”；版本号改为 36.7。
 1.4：标题下加 4 个徽章（版本、许可证、Python、支持的 Agent）。
@@ -10,7 +11,7 @@
 
 # context-rx（上下文体检）
 
-[![version](https://img.shields.io/badge/version-36.8-blue)](CHANGELOG.md) [![license: MIT](https://img.shields.io/badge/license-MIT-green)](LICENSE) [![python 3.8+](https://img.shields.io/badge/python-3.8%2B-3776AB?logo=python&logoColor=white)](#要先装什么) [![works with Claude Code | Codex](https://img.shields.io/badge/works%20with-Claude%20Code%20%7C%20Codex-D97757)](#安装) [![skills.sh](https://skills.sh/b/yitong-expj/skill-repo)](https://skills.sh/yitong-expj/skill-repo/context-rx)
+[![version](https://img.shields.io/badge/version-36.9-blue)](CHANGELOG.md) [![license: MIT](https://img.shields.io/badge/license-MIT-green)](LICENSE) [![python 3.8+](https://img.shields.io/badge/python-3.8%2B-3776AB?logo=python&logoColor=white)](#要先装什么) [![works with Claude Code | Codex](https://img.shields.io/badge/works%20with-Claude%20Code%20%7C%20Codex-D97757)](#安装) [![rules check: AGY | Cursor | Grok | Kimi | Qoder](https://img.shields.io/badge/rules%20check-AGY%20%7C%20Cursor%20%7C%20Grok%20%7C%20Kimi%20%7C%20Qoder-8A8A8A)](#要先装什么) [![skills.sh](https://skills.sh/b/yitong-expj/skill-repo)](https://skills.sh/yitong-expj/skill-repo/context-rx)
 
 [English](README.en.md)
 
@@ -104,7 +105,8 @@ Rx 是处方符号。它的做法和看病一样：先体检，再开方；你�
 
 ## 要先装什么
 
-- Claude Code 或 Codex。Antigravity（AGY）也能用，但读不了它的日志，只能查规则，不出数字。
+- Claude Code 或 Codex：能量 token，出报告。
+- AGY（Antigravity）、Cursor、Grok Build、Kimi Code、Qoder 也能用，但只查规则文件、技能和 MCP，不量 30 天用量，不出报告。AGY 和 Cursor 能量出每次开会话先读多少。Grok Build、Kimi Code、Qoder 作者还没实测过。
 - Python 3.8 或更高版本。两个脚本只用 Python 自带的库，不用另外装包。3.8、3.9、3.14 实测可用。
 - 系统：只在 macOS 上测过。Linux、Windows 没测；`--open` 自动打开报告只支持 macOS，其他系统要自己打开报告文件。
 
@@ -133,11 +135,13 @@ mkdir -p ~/.claude/skills
 cp -R skill-repo/skills/context-rx ~/.claude/skills/context-rx
 ```
 
+装到 Codex 的那份（`~/.agents/skills/`），AGY、Cursor、Grok Build、Kimi Code 也读得到。Qoder 要另装：命令末尾加 `-a qoder`，或手动放到 `~/.qoder/skills/context-rx/`。
+
 装好后新开一个会话。
 
 ### 验证安装
 
-1. 在终端运行下面这条命令。装到哪个 Agent，就会打出那一行版本号，例如 `version: "36.8"`：
+1. 在终端运行下面这条命令。装到哪个 Agent，就会打出那一行版本号，例如 `version: "36.9"`：
 
    ```bash
    grep -H 'version:' ~/.claude/skills/context-rx/SKILL.md ~/.agents/skills/context-rx/SKILL.md
@@ -151,6 +155,7 @@ cp -R skill-repo/skills/context-rx ~/.claude/skills/context-rx
 
 - Claude Code：`/context-rx 帮我体检一下，能省的省掉`
 - Codex：`$context-rx 这个项目还没有 AGENTS.md，帮我初始化一份`
+- Cursor：`/context-rx 帮我体检一下规则`
 
 体检之后怎么改、怎么复查，见[看它怎么工作](#看它怎么工作)。
 

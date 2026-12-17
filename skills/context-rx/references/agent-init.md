@@ -1,6 +1,7 @@
 <!--
-版本：3.3
+版本：3.4
 更新时间：2026-12-16
+3.4：守则和 MCP 的位置改查 agents.md（七个 Agent）；Cursor 没有全局文件，接没接上按复述判，没接上出“你来做”。
 3.3：Agent 的项也写 add（共用文件写 0）；初始化结论的合计由脚本按草稿原文算。
 3.2：待做表样子改成脚本打印的四列（#、做什么、省多少、类型）。
 3.1：不再装 context7、tavily；方案照 report.md 出 HTML 报告和三段终端回复。
@@ -10,7 +11,7 @@
 
 ## 目录
 
-1. 三个 Agent 在哪里读守则和 MCP
+1. 各 Agent 在哪里读守则和 MCP
 2. 判情况
 3. 方案的样子
 4. 改与验证
@@ -20,20 +21,19 @@
 
 当前 Agent：定义见 SKILL.md。一次只初始化一个 Agent。本机只装了一个 Agent（例如只有 AGY）也照常走：判情况只看这一个。不装 MCP（context7、tavily 这类由用户自己装）。
 
-## 1. 三个 Agent 在哪里读守则和 MCP
+## 1. 各 Agent 在哪里读守则和 MCP
 
-| | Claude Code | Codex | AGY（Antigravity） |
-|---|---|---|---|
-| 全局守则文件（本 Skill 只写这一个） | `~/.claude/CLAUDE.md` | `~/.codex/AGENTS.md` | `~/.gemini/AGENTS.md` |
-| 也会读、只读不改的 | — | — | `~/.gemini/config/AGENTS.md`、`~/.gemini/config/GEMINI.md`、`~/.gemini/config/rules/*.md`；`~/.gemini/GEMINI.md`（Gemini CLI 也读它，不改） |
-| 接上共用文件的写法 | 标记段 | 标记段 | 一行引入（写法见表下），启动时展开原文 |
-| 项目守则 | 有非空 CLAUDE 系文件时只读 CLAUDE 系 | 仓库根到当前目录每层 AGENTS.md，合计 32 KiB | 当前目录到仓库根每层 AGENTS.md 或 GEMINI.md；仓库根以上读不到；不读 CLAUDE.md |
-| 全局 MCP | `~/.claude.json` 的 `mcpServers`（`claude mcp add --scope user --transport http <名> <地址>`） | `~/.codex/config.toml` 的 `[mcp_servers.<名>]`（远程用 `url`，密钥用 `http_headers` 或 `bearer_token_env_var`） | `~/.gemini/config/mcp_config.json` 的 `mcpServers`（远程用 `serverUrl` 加 `headers`，只支持 Streamable HTTP）；`agy mcp list` 查看 |
+全局守则文件、也会读的文件、项目守则、MCP 配置，按 [agents.md](agents.md) 第 2、3 节，只看当前 Agent 那一行。合并守则时（下面 B 情况），别的 Agent 的全局守则文件也按那张表找，只读。全局 MCP 的写法：
 
-- 共用文件：`~/.config/agents/AGENTS.md`，三个 Agent 共用守则的唯一准绳。
+- Claude Code：`~/.claude.json` 的 `mcpServers`（`claude mcp add --scope user --transport http <名> <地址>`）。
+- Codex：`~/.codex/config.toml` 的 `[mcp_servers.<名>]`（远程用 `url`，密钥用 `http_headers` 或 `bearer_token_env_var`）。
+- AGY：`~/.gemini/config/mcp_config.json` 的 `mcpServers`（远程用 `serverUrl` 加 `headers`，只支持 Streamable HTTP）；`agy mcp list` 查看。
+- 其余四个：位置见 agents.md 第 3 节；本 Skill 不装 MCP，只核对。
+
+- 共用文件：`~/.config/agents/AGENTS.md`，各 Agent 共用守则的唯一准绳。
 - 标记段：`<!-- 共用文件 ~/.config/agents/AGENTS.md <版本> 开始 -->` 到 `<!-- 共用文件 结束 -->`，中间放共用文件去掉一级标题、版本行和更新时间行之后的正文（同 `optimize.md` 第 2 节第 5 项）。
 - 引入行：`@[共用规则]` 后面紧接 `(~/.config/agents/AGENTS.md)`，中间不留空格，单独一行。AGY 的 `@[标签]` 加括号路径会展开原文；只写 `@文件名` 不展开。
-- 接上共用文件：Claude Code、Codex 的全局守则文件里有标记段；AGY 的 `~/.gemini/AGENTS.md` 里有这行引入。
+- 接上共用文件：AGY 的 `~/.gemini/AGENTS.md` 里有这行引入；Claude Code、Codex、Grok Build、Kimi Code、Qoder 的全局守则文件里有标记段。Cursor 没有全局文件（用户规则在它的设置里）：用 agents.md 第 4 节的命令让它复述共用文件里的一句原文，复述得出算接上；没接上时出一项“你来做”，`steps` 写“打开 Cursor 设置 → Rules → User Rules”“贴进共用文件去掉一级标题、版本行和更新时间行之后的正文”。
 - 自写守则：全局守则文件里标记段或引入以外的非空内容；AGY 的 `~/.gemini/config/` 下的守则文件非空也算。`~/.gemini/GEMINI.md` 不算，不参与判情况，也不当合并来源。
 - AGY 的守则每个文件上限 24,000 字节，全部常驻守则合计 20,000 token，超了大文件会改成指针。旧位置 `~/.gemini/antigravity/mcp_config.json` 新版 AGY CLI 不读。
 
@@ -75,7 +75,7 @@ Agent 初始化的项和项目的项写进同一份待做清单，照 `report.md
 
 1. 只改用户同意的项。先按 SKILL.md 共用约束第 2 条备份要改的文件，再改。
 2. 改完验证：
-   - 守则：在临时目录让当前 Agent 不用工具复述共用文件里的一句原文。AGY：`agy -p "不用任何工具，原样说出你的规则里含‘诚实’的那一行"`；Claude Code 用 `claude -p --no-session-persistence`，Codex 用 `codex exec --ephemeral`，不留会话记录。复述不出就是没接上。
+   - 守则：在临时目录让当前 Agent 不用工具复述共用文件里的一句原文，命令照 agents.md 第 4 节，例如 AGY：`agy -p "不用任何工具，原样说出你的规则里含‘诚实’的那一行"`。复述不出就是没接上。
    - 别的 Agent 的全局守则文件、共用文件（这次没写它时）哈希不变。
 3. 回复照 `apply.md` 的样子写：改了哪几项、验证结果、备份位置和撤销命令。新建的文件（共用文件、`~/.gemini/AGENTS.md`）单独列出。
 4. 再做用户同意的项目项（照 `init.md` 或 `optimize.md`）。
