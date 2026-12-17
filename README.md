@@ -1,6 +1,6 @@
 <!--
-文档版本：6.2
-最后更新：2026-12-16
+文档版本：7.1
+最后更新：2026-12-17
 -->
 
 # skill-repo
@@ -12,7 +12,7 @@
 ## 已发布 Skills
 
 - [protein-intake-calculator](skills/protein-intake-calculator/README.md)：为适用范围内的健康成年人计算每日蛋白质目标，并换算成三餐与常见食物份量；支持常见公制和英制身高体重。
-- [context-rx](skills/context-rx/README.md)（[English](skills/context-rx/README.en.md)）：给 Claude Code、Codex 做上下文体检，找出每次开会话白花的 token，出离线报告和瘦身方案，经你同意才改；支持中文、英文。
+- [context-rx](https://github.com/yitong-expj/context-rx)：给 Claude Code、Codex 做上下文体检，找出每次开会话白花的 token，出离线报告和瘦身方案，经你同意才改；支持中文、英文。**已搬到独立仓库 [yitong-expj/context-rx](https://github.com/yitong-expj/context-rx)**；这里的 [`skills/context-rx`](skills/context-rx/README.md) 停在 36.9，不再更新。
 
 ## 如何使用
 
@@ -29,7 +29,7 @@
 
 `skill-repo` is a collection of open-source skills published by yitong. Each skill has its own folder with a README, a changelog and a license.
 
-- [context-rx](skills/context-rx/README.en.md): a context checkup for Claude Code and Codex. It finds the tokens that every session wastes, writes an offline report and a plan, and changes files only after you agree. Replies in English or Chinese.
+- [context-rx](https://github.com/yitong-expj/context-rx): a context checkup for Claude Code and Codex. It finds the tokens that every session wastes, writes an offline report and a plan, and changes files only after you agree. Replies in English or Chinese. **Moved to its own repository, [yitong-expj/context-rx](https://github.com/yitong-expj/context-rx)**; the copy in [`skills/context-rx`](skills/context-rx/README.en.md) stays at 36.9 and gets no more updates.
 - [protein-intake-calculator](skills/protein-intake-calculator/README.md): works out a daily protein target for healthy adults and turns it into meals and common food portions. Chinese only.
 
 There is no single license for the whole repository. Each skill is licensed by the `LICENSE` file in its folder.

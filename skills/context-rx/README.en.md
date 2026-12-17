@@ -11,6 +11,8 @@ Note: English README draft for the public release. Goes into the package root on
 
 # context-rx
 
+> **Moved**: context-rx now lives in its own repository, [yitong-expj/context-rx](https://github.com/yitong-expj/context-rx). This copy stays at 36.9 and gets no more updates. New install command: `npx skills add yitong-expj/context-rx -g -a claude-code -a codex` (it replaces a copy installed from here).
+
 [![version](https://img.shields.io/badge/version-36.9-blue)](CHANGELOG.md) [![license: MIT](https://img.shields.io/badge/license-MIT-green)](LICENSE) [![python 3.8+](https://img.shields.io/badge/python-3.8%2B-3776AB?logo=python&logoColor=white)](#requirements) [![works with Claude Code | Codex](https://img.shields.io/badge/works%20with-Claude%20Code%20%7C%20Codex-D97757)](#install) [![rules check: AGY | Cursor | Grok | Kimi | Qoder](https://img.shields.io/badge/rules%20check-AGY%20%7C%20Cursor%20%7C%20Grok%20%7C%20Kimi%20%7C%20Qoder-8A8A8A)](#requirements) [![skills.sh](https://skills.sh/b/yitong-expj/skill-repo)](https://skills.sh/yitong-expj/skill-repo/context-rx)
 
 [中文](README.md)

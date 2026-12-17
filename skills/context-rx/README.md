@@ -11,6 +11,8 @@
 
 # context-rx（上下文体检）
 
+> **已搬家**：context-rx 已搬到独立仓库 [yitong-expj/context-rx](https://github.com/yitong-expj/context-rx)。这里停在 36.9，不再更新。新安装命令：`npx skills add yitong-expj/context-rx -g -a claude-code -a codex`（会覆盖从这里装的旧版）。
+
 [![version](https://img.shields.io/badge/version-36.9-blue)](CHANGELOG.md) [![license: MIT](https://img.shields.io/badge/license-MIT-green)](LICENSE) [![python 3.8+](https://img.shields.io/badge/python-3.8%2B-3776AB?logo=python&logoColor=white)](#要先装什么) [![works with Claude Code | Codex](https://img.shields.io/badge/works%20with-Claude%20Code%20%7C%20Codex-D97757)](#安装) [![rules check: AGY | Cursor | Grok | Kimi | Qoder](https://img.shields.io/badge/rules%20check-AGY%20%7C%20Cursor%20%7C%20Grok%20%7C%20Kimi%20%7C%20Qoder-8A8A8A)](#要先装什么) [![skills.sh](https://skills.sh/b/yitong-expj/skill-repo)](https://skills.sh/yitong-expj/skill-repo/context-rx)
 
 [English](README.en.md)
